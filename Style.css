@@ -1,0 +1,349 @@
+:root {
+  --fundo: #000000; --superficie: #0d0d0d;
+  --texto: #ffffff; --texto-suave: #8c8c8c;
+  --texto-medio: #bdbdbd; --borda: #222222;
+  --cinza-bloco: #3a3a3a; --vermelho: #e4312b;
+  --amarelo: #f7c600; --azul: #2f80ed;
+  --menu-largura: 240px; --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --fonte: Arial, Helvetica, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  background: var(--fundo);
+}
+body {
+  margin: 0; background: transparent;
+  color: var(--texto); font-family: var(--fonte);
+  line-height: 1.6; overflow-x: hidden;
+}
+/* configurações do video de fundo */
+.fundo-video {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  pointer-events: none;
+}
+/* O Sonic atravessa a tela uma vez depois de entrar no site. */
+.personagem-entrada {
+  position: fixed;
+  left: 0;
+  bottom: 12px;
+  z-index: 20;
+  width: clamp(70px, 10vw, 120px);
+  opacity: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.personagem-entrada img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.personagem-entrada.correndo {
+  animation: sonicCorrida 3.8s ease-in-out var(--atraso, 0s) forwards;
+}
+@keyframes sonicCorrida {
+  0% { opacity: 0; transform: translateX(-120%); }
+  10%, 82% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(calc(100vw + 120%)); }
+}
+/*  2. tela de entrada a classe .js é colocada pelo JavaScript.*/
+.entrada {
+  display: none;
+}
+.js .entrada {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2rem; background: var(--fundo);
+  z-index: 100; transition: opacity 0.9s var(--curva), visibility 0.9s;
+}
+/* O JavaScript adiciona .saiu quando a pessoa clica em Entrar. */
+.entrada.saiu {
+  opacity: 0; visibility: hidden;
+  pointer-events: none;
+}
+.entrada-titulo {
+  margin: 0; font-size: clamp(1.4rem, 4vw, 2.4rem);
+  font-weight: bold; letter-spacing: 0.3em;
+  text-transform: uppercase; text-align: center;
+}
+.js .entrada-titulo {
+  animation: subir 1.2s var(--curva) both;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0; transform: translateY(20px);
+  }
+  to {
+    opacity: 1; transform: none;
+  }
+}
+#botao-entrar {
+  padding: 1rem 2.5rem; background: transparent;
+  color: var(--texto); border: 1px solid var(--texto);
+  font-size: 1rem; letter-spacing: 0.25em;
+  text-transform: uppercase; cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+#botao-entrar:hover {
+  background: var(--texto); color: var(--fundo);
+}
+/*  3. menu lateral e botao de som  */
+.topo {
+  position: fixed; top: 0;
+  left: 0; bottom: 0;
+  width: var(--menu-largura); padding: 2.5rem 1.5rem;
+  display: flex; flex-direction: column;
+  gap: 2.5rem; background: var(--fundo);
+  border-right: 1px solid var(--borda); z-index: 10;
+}
+.topo h1 {
+  margin: 0; font-size: 1.15rem;
+  line-height: 1.3;
+}
+.topo nav {
+  display: flex; flex-direction: column;
+  gap: 0.9rem;
+}
+nav a {
+  color: var(--texto-suave); text-decoration: none;
+  font-size: 1rem; transition: color 0.3s, transform 0.3s var(--curva);
+}
+nav a:hover,nav a.ativo {
+  color: var(--texto); transform: translateX(6px);
+}
+.botao-som {
+  margin-top: auto; align-self: flex-start;
+  background: transparent; color: var(--texto-suave);
+  border: 0; padding: 0;
+  font-size: 0.85rem; cursor: pointer;
+}
+.botao-som:hover {
+  color: var(--texto);
+}
+/*  4. conteúdo e seçoes  */
+main {
+  margin-left: var(--menu-largura); padding: 0 3rem;
+  min-width: 0;
+}
+section {
+  min-height: 100vh; display: flex;
+  flex-direction: column; justify-content: center;
+  padding: 5rem 0; border-bottom: 1px solid var(--borda);
+}
+/* As seções aparecem suavemente conforme a pessoa rola a página. */
+.js section {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.9s var(--curva), transform 0.9s var(--curva);
+}
+.js section.visivel {
+  opacity: 1; transform: none;
+}
+img {
+  max-width: 100%; height: auto;
+}
+.numero {
+  margin: 0 0 0.5rem; color: var(--texto-suave);
+  font-size: 0.85rem; letter-spacing: 0.2em;
+}
+section h2 {
+  margin: 0 0 3rem; font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: bold; line-height: 1.05;
+}
+/*  5. lista e cards dos jogos  */
+.grade {
+  display: flex; flex-direction: column;
+  gap: 4rem;
+}
+.card {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 0.75rem 2.5rem; align-items: start;
+  padding: 1.5rem; background: var(--superficie);
+  border: 1px solid var(--borda); box-shadow: 8px 8px 0 var(--cinza-bloco);
+}
+/* A imagem fica na coluna esquerda e ocupa a altura do card. */
+.card img {
+  grid-column: 1; grid-row: 1 / span 4;
+  width: 100%; min-height: 380px;
+  height: 100%; object-fit: cover;
+  border: 1px solid var(--borda);
+}
+/* configuraçoes da coluna */
+.card h3,.card .genero,.card > p,.card .curtir {
+  grid-column: 2; margin: 0;
+}
+.card h3 {
+  font-size: 1.8rem;
+}
+.card .genero {
+  color: var(--amarelo); font-size: 0.8rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.card > p {
+  color: var(--texto-suave); font-size: 1.05rem;
+}
+.card .curtir {
+  justify-self: start; margin-top: auto;
+  padding: 0.6rem 1.2rem; background: transparent;
+  color: var(--texto); border: 1px solid var(--texto);
+  font-size: 0.85rem; letter-spacing: 0.1em;
+  text-transform: uppercase; cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.card .curtir:hover {
+  background: var(--texto); color: var(--fundo);
+}
+.card .curtir:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.card .curtir:disabled:hover {
+  background: transparent;
+  color: var(--texto);
+}
+/* entrada animada dos cards inciais, controlada pelo JavaScript. */
+.js .card {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s var(--curva), transform 0.8s var(--curva), box-shadow 0.4s ease;
+}
+.js .card.visivel {
+  opacity: 1; transform: none;
+  transition-delay: var(--atraso, 0ms);
+}
+.js .card.visivel:hover {
+  transform: translate(-4px, -4px); box-shadow: 12px 12px 0 var(--vermelho);
+  transition-delay: 0ms;
+}
+/* Pequeno pulso do botão quando a pessoa curte um jogo. */
+.curtir.pulsar {
+  animation: pulsar 0.35s var(--curva);
+}
+
+@keyframes pulsar {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/*  6. sobre, formulario e rodape  */
+#sobre p:not(.numero) {
+  max-width: 62ch; color: var(--texto-medio);
+  font-size: 1.2rem;
+}
+#form-voto {
+  display: flex; flex-direction: column;
+  gap: 0.6rem; max-width: 480px;
+}
+#form-voto label {
+  margin-top: 0.5rem; color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+#form-voto input {
+  padding: 0.8rem; background: var(--superficie);
+  color: var(--texto); border: 1px solid #333;
+  font-size: 1rem; transition: border-color 0.3s;
+}
+#form-voto input:focus {
+  outline: none; border-color: var(--texto);
+}
+#form-voto button {
+  align-self: flex-start; margin-top: 0.75rem;
+  padding: 0.8rem 2rem; background: var(--texto);
+  color: var(--fundo); border: 0;
+  font-size: 0.95rem; font-weight: bold;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: background 0.3s;
+}
+#form-voto button:hover {
+  background: var(--amarelo);
+}
+#mensagem {
+  min-height: 1.5em; margin: 0.5rem 0 0;
+  font-weight: bold;
+}
+#mensagem.erro {
+  color: #ff6b6b;
+}
+#mensagem.sucesso {
+  color: #7bd389;
+}
+footer {
+  padding: 2rem 1rem; color: var(--texto-suave);
+  font-size: 0.85rem; text-align: center;
+  border-top: 1px solid var(--borda);
+}
+/*  7. ajustes para celular */
+
+@media (max-width: 800px) {
+/*  menu deixa de ficar preso na lateral e passa ao topo. */
+  .topo {
+    position: sticky; width: 100%;
+    flex-direction: row; flex-wrap: wrap;
+    justify-content: space-between; align-items: center;
+    padding: 1rem 1.25rem; gap: 0.75rem;
+    border-right: 0; border-bottom: 1px solid var(--borda);
+  }
+  .topo nav {
+    flex-direction: row; flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  nav a:hover,nav a.ativo {
+    transform: none;
+  }
+  .botao-som {
+    margin-top: 0;
+  }
+  main {
+    margin-left: 0; padding: 0 1.25rem;
+  }
+  section {
+    min-height: auto; padding: 3rem 0;
+  }
+/* em telas estreitas, imagem e texto ficam um abaixo do outro. */
+  .card {
+    grid-template-columns: 1fr;
+  }
+  .card img {
+    grid-column: 1; grid-row: auto;
+    min-height: 220px;
+  }
+  .card h3,.card .genero,.card > p,.card .curtir {
+    grid-column: 1;
+  }
+}
+/* desativa as animações para quem prefere menos movimento no sistema. */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .personagem-entrada.correndo {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .js .entrada-titulo,.curtir.pulsar {
+    animation: none;
+  }
+  .entrada,.js section,.js .card,nav a,.card,.curtir {
+    transition: none;
+  }
+  .js section,.js .card {
+    opacity: 1; transform: none;
+  }
+}
