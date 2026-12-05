@@ -28,7 +28,7 @@ Abra `index.html` no navegador. Clique em **Entrar** para ver a animação e ini
 
 ## Publicar com GitHub Pages
 
-Depois de enviar os arquivos para um repositório GitHub, abra **Settings → Pages**. Em **Build and deployment**, escolha **Deploy from a branch**, selecione a branch `main` e a pasta `/(root)`, e salve. O endereço publicado aparecerá nessa página.
+Para ativar a publicação deste repositório, abra **Settings → Pages**. Em **Build and deployment**, escolha **Deploy from a branch**, selecione a branch `main` e a pasta `/(root)`, e salve. O endereço do site será `https://legendary421br.github.io/MeuSite_Jogos/`.
 
 ## Observações
 
