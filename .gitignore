@@ -1,0 +1,6 @@
+# Arquivos temporários do Windows
+Thumbs.db
+Desktop.ini
+
+# Arquivo de sessão do Sublime Text
+*.sublime-workspace

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogos que mais Gosto!</title>
+  <link rel="stylesheet" href="Style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <video class="fundo-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="Background/pixel_art.mp4" type="video/mp4">
+  </video>
+  <!-- PERSONALIZE: troque "Seu nome aqui" no rodapé e "musica.mp3" pelo nome do seu arquivo de música. -->
+  <audio id="musica" src="Audio/spider_dance.mp3" loop preload="none"></audio>
+  <div id="entrada" class="entrada">
+    <p class="entrada-titulo">Meus Jogos Favoritos ;)</p>
+    <button id="botao-entrar" type="button">Entrar</button>
+  </div>
+  <div class="personagem-entrada sonic-corrida" aria-hidden="true">
+    <img src="Imagens/sonic.gif" alt="">
+  </div>
+  <div class="personagem-entrada" style="--atraso: 0.6s" aria-hidden="true">
+    <img src="Imagens/hatsune.gif" alt="">
+  </div>
+  <div class="personagem-entrada" style="--atraso: 1.2s" aria-hidden="true">
+    <img src="Imagens/gato-dancando.gif" alt="">
+  </div>
+  <div class="personagem-entrada" style="--atraso: 1.8s" aria-hidden="true">
+    <img src="Imagens/lagartixa.gif" alt="">
+  </div>
+
+  <header class="topo">
+    <h1>Meus Jogos favoritos</h1>
+    <nav aria-label="Navegação principal">
+      <a href="#jogos">Jogos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#votacao">Votação</a>
+    </nav>
+    <button id="botao-som" class="botao-som" type="button" aria-pressed="false">Som: Off</button>
+  </header>
+
+  <main>
+    <section id="jogos">
+      <p class="numero">01.</p>
+      <h2>Melhores Jogos, e o que cada um deles trás de lição!</h2>
+      <div class="grade">
+        <article class="card">
+          <img src="Imagens/red_dead.jpg" alt="Paisagem de Red Dead Redemption">
+          <h3>Red Dead Redemption</h3>
+          <p class="genero">Mundo Aberto</p>
+          <p>A história desse jogo, é sobre uma pessoa má, que tenta se melhorar a cada dia que passa, onde você pode fazer ações boas e conseguir um final bom, é um jogo que merece um cantinho reservado no coração, mesmo com o sangue manchando a morte, você pode conseguir a sua redenção.</p>
+          <button class="curtir" data-jogo="red-dead" type="button" aria-pressed="false">Curtir (<span class="contador">0</span>)</button>
+
+        </article>
+        <article class="card">
+          <img src="Imagens/zelda_btw.jpg" alt="Paisagem de Zelda Breath of the Wild">
+          <h3>Zelda Breath of the Wild</h3>
+          <p class="genero">Mundo Aberto, fantasia</p>
+          <p>É uma história sobre memórias, sobre buscar o que há de mais importante, do fundo da sua mente, sobre lembrar de quem você realmente é, ou foi, é sobre superar cada desafio e conseguir salvar todos ao seu redor, mas também, a si mesmo.</p>
+          <button class="curtir" data-jogo="zelda" type="button" aria-pressed="false">Curtir (<span class="contador">0</span>)</button>
+        </article>
+        <article class="card">
+          <img src="Imagens/cyberpunk_2077.jpg" alt="Paisagem de Cyberpunk 2077">
+          <h3>Cyberpunk 2077</h3>
+          <p class="genero">Mundo Aberto, ficção científica</p>
+          <p>Se passa em um futuro completamente distopico, onde você não se vê mais com esperança de que as coisas podem melhorar, mas mesmo com a morte certa te alcançandom, você se lembra que sempre vale a pena viver um Novo dia.</p>
+          <button class="curtir" data-jogo="cyberpunk" type="button" aria-pressed="false">Curtir (<span class="contador">0</span>)</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <p class="numero">02.</p>
+      <h2>Por que eu gosto tanto desses jogos?</h2>
+      <p>São Histórias que apresentam um grau de profundidade espetacular, onde a superação de desafios sempre vai ser algo adquirido com esforço, assim como na vida real, a esperança nunca acaba, e uma lição que eles trazem, é que a vida fora das telas, vale a pena ser vivida, aproveitar dia após dia, mesmo com dificuldade, se encontrar até em pequenos momentos.</p>
+    </section>
+
+    <section id="votacao">
+      <p class="numero">03.</p>
+      <h2>E você qual é o seu jogo favorito?</h2>
+      <form id="form-voto">
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" type="text" placeholder="Digite seu nome" required minlength="2">
+        <label for="jogo">Jogo favorito</label>
+        <input id="jogo" name="jogo" type="text" placeholder="Digite o nome do jogo" required>
+        <button type="submit">Enviar voto</button>
+        <p id="mensagem" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer> Projeto da disciplina web coding feito por <span class="meu-nome">Felipe Lisboa</span> · uma pessoa forte :).</footer>
+</body>
+</html>
